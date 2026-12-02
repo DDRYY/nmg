@@ -51,11 +51,11 @@ public class RoslynCompiler
         var refs = new List<MetadataReference>();
         string[] neededDlls = targetFramework switch
         {
-            "net20" => new[] { "mscorlib.dll", "System.dll", "System.Web.dll", "System.Web.Routing.dll" },
+            "net20" => new[] { "mscorlib.dll", "System.dll", "System.Web.dll" },
             "net40" => new[] { "mscorlib.dll", "System.dll", "System.Core.dll", "System.Web.dll",
-                               "System.Web.Routing.dll", "System.Runtime.Remoting.dll" },
+                               "System.Runtime.Remoting.dll" },
             "net472" => new[] { "mscorlib.dll", "System.dll", "System.Core.dll", "System.Web.dll",
-                                "System.Web.Routing.dll", "System.Runtime.Remoting.dll" },
+                                "System.Runtime.Remoting.dll" },
             _ => Array.Empty<string>()
         };
         if (neededDlls.Length == 0) return null;
@@ -65,13 +65,6 @@ public class RoslynCompiler
             var path = Path.Combine(refDir, dll);
             if (!File.Exists(path))
             {
-                // System.Web.Routing is optional (only --type route needs it); do not fail
-                // compilation just because a reference pack omits it.
-                if (dll == "System.Web.Routing.dll")
-                {
-                    Console.Error.WriteLine($"[compiler] optional reference missing, skipping: {path}");
-                    continue;
-                }
                 Console.Error.WriteLine($"[compiler] missing: {path}");
                 return null;
             }

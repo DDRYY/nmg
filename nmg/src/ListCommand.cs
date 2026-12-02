@@ -13,13 +13,13 @@ public static class ListCommand
         Console.WriteLine();
         Console.WriteLine("Shell Protocols:");
         Console.WriteLine("  godzilla       Godzilla 4.x            AES-128          C#");
-        Console.WriteLine("  behinder       Behinder 4.07/4.1      Base64+AES-ECB   ASPX");
+        Console.WriteLine("  behinder       Behinder 4.x            AES-128          .NET");
         Console.WriteLine("  antsword       AntSword                Base64           Multi");
         Console.WriteLine();
         Console.WriteLine("Compatibility:");
         Console.WriteLine("  Type           Godzilla  Behinder  AntSword");
         Console.WriteLine("  vpp              YES       YES       YES");
-        Console.WriteLine("  route            YES        --       YES");
+        Console.WriteLine("  route            YES       YES       YES");
         Console.WriteLine("  httplistener     YES        --        --");
         Console.WriteLine();
         Console.WriteLine("Output Formats:");

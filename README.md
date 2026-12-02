@@ -49,7 +49,7 @@ NMG generates parameterized .NET memory shell payloads that inject into IIS/ASP.
 | Type | Target | .NET Framework | Trigger Point |
 |------|--------|---------------|---------------|
 | `vpp` | IIS/ASP.NET | 2.0+ | VirtualPathProvider.GetCacheKey |
-| `route` | MVC/WebAPI, any IIS site | 3.5+ | RouteBase.GetRouteData |
+| `route` | MVC/WebAPI | 3.5+ | RouteBase.GetRouteData |
 | `httplistener` | Standalone/SYSTEM | 2.0+ | HttpListener (independent of IIS) |
 
 ### Shell Protocols
@@ -57,7 +57,7 @@ NMG generates parameterized .NET memory shell payloads that inject into IIS/ASP.
 | Protocol | Client | Encryption | Verified |
 |----------|--------|-----------|----------|
 | `godzilla` | Godzilla 4.x | AES-128 (key=MD5(pass+key)[0:16]) | ✅ End-to-end |
-| `behinder` | Behinder 4.07 / 4.1 | legacy AES-CBC (GUI default) + Base64/AES-ECB (id=28) | ✅ End-to-end (vpp + route) |
+| `behinder` | Behinder 4.x | AES-128 (key=MD5(pass)[0:16] raw bytes) | ✅ End-to-end |
 | `antsword` | AntSword | Base64 | ✅ End-to-end |
 
 ### Output Formats
@@ -102,21 +102,6 @@ nmg generate --type httplistener --pass root --path "http://*:8080/cmd/"
 
 # AntSword protocol
 nmg generate --type vpp --shell antsword --pass mypass
-
-# Behinder memory shell — two shapes, pick by what you need:
-#
-#   vpp   : VirtualPathProvider serves a virtual aspx page.
-#           Simple, works on plain Web Forms. ASP.NET *compiles* that page on first use,
-#           leaving <page>.compiled + App_Web_*.dll in Temporary ASP.NET Files.
-nmg generate --type vpp --shell behinder --pass rebeyond --path /up/v1
-#   -> connect: http://<target>/up/v1/shell.aspx
-
-#   route : RouteBase + IHttpHandler. Nothing is page source, so nothing is compiled
-#           and no cache files are written (verified). Costs a System.Web.Routing reference.
-nmg generate --type route --shell behinder --pass rebeyond --path /up/v2
-#   -> connect: http://<target>/up/v2/x.aspx
-
-#   Both accept legacy GUI "default" (AES-CBC, raw) and default_aes id=28 (Base64+AES-ECB).
 
 # Generate environment probe page
 nmg probe -o probe.aspx
@@ -188,7 +173,7 @@ nmg/
 │   ├── ProbeCommand.cs         # probe subcommand
 │   ├── Shells/
 │   │   ├── GodzillaCSharp.cs   # Godzilla protocol (AES-128)
-│   │   ├── BehinderNet.cs      # Behinder trigger (Base64 + AES-128-ECB, payload type U)
+│   │   ├── BehinderNet.cs      # Behinder protocol (AES-128 raw bytes)
 │   │   └── AntSwordNet.cs      # AntSword protocol (Base64)
 │   ├── Templates/
 │   │   ├── VppTemplate.cs      # VirtualPathProvider registrar
