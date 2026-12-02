@@ -103,10 +103,8 @@ public class IntegrationTests
 {
     [Theory]
     [InlineData("vpp", "godzilla")]
-    [InlineData("vpp", "behinder")]
     [InlineData("vpp", "antsword")]
     [InlineData("route", "godzilla")]
-    [InlineData("route", "behinder")]
     [InlineData("route", "antsword")]
     [InlineData("httplistener", "godzilla")]
     public void AllCombinations_ProduceValidSource(string type, string shell)
@@ -120,12 +118,6 @@ public class IntegrationTests
             members = Shells.GodzillaCSharp.MembersBlock.Replace("{{PASSWORD_ENC}}", "new byte[] { 0x48 }").Replace("{{KEY_ENC}}", "new byte[] { 0x49 }").Replace("{{XOR_KEY}}", "0x2A");
             trigger = Shells.GodzillaCSharp.TriggerBlock.Replace("{{PASSWORD}}", quotedPass).Replace("{{KEY}}", quotedKey);
             randomStr = Shells.GodzillaCSharp.RandomStringBlock;
-        }
-        else if (shell == "behinder")
-        {
-            members = Shells.BehinderNet.MembersBlock.Replace("{{PASSWORD}}", quotedPass);
-            trigger = Shells.BehinderNet.TriggerBlock.Replace("{{PASSWORD}}", quotedPass);
-            randomStr = Shells.BehinderNet.RandomStringBlock;
         }
         else
         {
